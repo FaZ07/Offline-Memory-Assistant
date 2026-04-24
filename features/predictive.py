@@ -1,5 +1,5 @@
 """
-Predictive Suggestions — suggest what the user is likely to work on next
+Predictive Suggestions - suggest what the user is likely to work on next
 based on time-of-day patterns and historical activity sequences.
 """
 import json

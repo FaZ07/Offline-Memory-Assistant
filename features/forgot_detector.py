@@ -1,5 +1,5 @@
 """
-"Forgot Something" Detector — identifies interrupted workflows.
+"Forgot Something" Detector - identifies interrupted workflows.
 
 An interrupted workflow is detected when:
   - A file/URL was accessed but not revisited within the session

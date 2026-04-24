@@ -48,7 +48,7 @@ class BaseIngester(ABC):
     @abstractmethod
     def _run(self) -> None: ...
 
-    # ── Shared ingestion pipeline ─────────────────────────────────────────────
+    # -- Shared ingestion pipeline ---------------------------------------------
 
     def _ingest(
         self,

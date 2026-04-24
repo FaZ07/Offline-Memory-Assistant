@@ -1,5 +1,5 @@
 """
-Memory Replay / Timeline — generate chronological activity timelines
+Memory Replay / Timeline - generate chronological activity timelines
 grouped by hour, day, or session.
 """
 import json

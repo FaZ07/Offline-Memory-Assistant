@@ -19,7 +19,7 @@ class FileWatcher(BaseIngester):
 
     def __init__(self) -> None:
         super().__init__()
-        self._pending: dict[str, float] = {}   # path → last-modified time
+        self._pending: dict[str, float] = {}   # path - last-modified time
 
     def _run(self) -> None:
         try:
@@ -27,7 +27,7 @@ class FileWatcher(BaseIngester):
             from watchdog.events import FileSystemEventHandler
         except ImportError:
             log.warning(
-                "watchdog not installed — falling back to polling. "
+                "watchdog not installed - falling back to polling. "
                 "Run: pip install watchdog"
             )
             self._run_polling()

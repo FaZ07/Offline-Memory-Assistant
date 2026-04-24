@@ -161,7 +161,7 @@ def _handle_search(
         src_badge = src_color(f"[{r.source.upper()}]")
         score_str = DIM(f"score={r.score:.3f}")
         dt_str = DIM(r.datetime_str)
-        title = BOLD(r.title or "—")
+        title = BOLD(r.title or "-")
 
         print(f"  {i:2}. {src_badge} {title}  {dt_str}  {score_str}")
 
@@ -181,7 +181,7 @@ def _cmd_timeline(days: int) -> None:
     from features.timeline import replay_last_n_days
     timeline = replay_last_n_days(days)
 
-    print(f"\n{BOLD(f'Activity Timeline — last {days} days')}\n")
+    print(f"\n{BOLD(f'Activity Timeline - last {days} days')}\n")
     for day in timeline:
         print(f"  {CYAN(day.date)}  ({day.event_count} events)")
         src_sum = "  ".join(
@@ -189,7 +189,7 @@ def _cmd_timeline(days: int) -> None:
         )
         print(f"  {DIM(src_sum)}")
         for entry in day.entries[:5]:
-            icon = _SOURCE_COLOR.get(entry.source, DIM)(f"• {entry.source[:4]}")
+            icon = _SOURCE_COLOR.get(entry.source, DIM)(f"- {entry.source[:4]}")
             print(f"    {DIM(entry.time_str)}  {icon}  {entry.title}")
         if day.event_count > 5:
             print(f"    {DIM(f'... and {day.event_count - 5} more')}")
@@ -200,14 +200,14 @@ def _cmd_today() -> None:
     today = datetime.now().strftime("%Y-%m-%d")
     from features.timeline import replay_day
     day = replay_day(today)
-    print(f"\n{BOLD('Today — ' + today)}  ({day.event_count} events)\n")
+    print(f"\n{BOLD('Today - ' + today)}  ({day.event_count} events)\n")
     _print_day(day)
 
 
 def _cmd_yesterday() -> None:
     from features.timeline import replay_yesterday
     day = replay_yesterday()
-    print(f"\n{BOLD('Yesterday — ' + day.date)}  ({day.event_count} events)\n")
+    print(f"\n{BOLD('Yesterday - ' + day.date)}  ({day.event_count} events)\n")
     _print_day(day)
 
 
@@ -228,7 +228,7 @@ def _cmd_sessions() -> None:
         end = datetime.fromtimestamp(end_ts).strftime("%H:%M") if end_ts else "ongoing"
         label = s.get("label") or "Session"
         tags = json.loads(s.get("tags") or "[]")
-        print(f"  #{s['id']:3}  {CYAN(start)} → {end}  {BOLD(label)}  "
+        print(f"  #{s['id']:3}  {CYAN(start)} - {end}  {BOLD(label)}  "
               f"{DIM(str(s.get('event_count', '?')) + ' events')}")
         if tags:
             print(f"       Tags: {', '.join(tags)}")
@@ -238,7 +238,7 @@ def _cmd_sessions() -> None:
 def _cmd_session_detail(session_id: int) -> None:
     from features.timeline import build_session_timeline
     entries = build_session_timeline(session_id)
-    print(f"\n{BOLD(f'Session #{session_id} — {len(entries)} events')}\n")
+    print(f"\n{BOLD(f'Session #{session_id} - {len(entries)} events')}\n")
     for entry in entries:
         icon = _SOURCE_COLOR.get(entry.source, DIM)(f"[{entry.source[:4].upper()}]")
         print(f"  {DIM(entry.time_str)}  {icon}  {entry.title}")
@@ -257,7 +257,7 @@ def _cmd_context(event_id: int) -> None:
     if not chain:
         print(RED(f"Event {event_id} not found."))
         return
-    print(f"\n{BOLD('Why Did I Open This? — Context Chain')}\n")
+    print(f"\n{BOLD('Why Did I Open This? - Context Chain')}\n")
     print(chain.summarize())
     print()
 
@@ -321,10 +321,10 @@ def _ensure_db() -> None:
 
 def _print_banner() -> None:
     print(CYAN("""
-  ╔══════════════════════════════════════════════════════╗
-  ║      Offline Digital Memory Assistant  v1.0          ║
-  ║      Privacy-first · Fully local · Semantic search   ║
-  ╚══════════════════════════════════════════════════════╝
+  +======================================================+
+  |      Offline Digital Memory Assistant  v1.0          |
+  |      Privacy-first - Fully local - Semantic search   |
+  +======================================================+
 """))
 
 
@@ -341,7 +341,7 @@ def _print_help() -> None:
   {CYAN('/sessions')}             List recent work sessions
   {CYAN('/session <id>')}         Show events in a specific session
   {CYAN('/insights [daily|weekly]')} Productivity report
-  {CYAN('/context <event_id>')}   Why did I open this? — context chain
+  {CYAN('/context <event_id>')}   Why did I open this? - context chain
   {CYAN('/suggestions')}          Predict next likely activity
   {CYAN('/forgot')}               Show interrupted/unfinished tasks
   {CYAN('/duplicates')}           Detect repeated work
@@ -351,7 +351,7 @@ def _print_help() -> None:
   {CYAN('/quit')}                 Exit
 
 {BOLD('Tips:')}
-  • Queries are natural language — no special syntax needed
-  • Use /context <id> on any search result to see its full history
-  • Run /detect-sessions after importing large history batches
+  - Queries are natural language - no special syntax needed
+  - Use /context <id> on any search result to see its full history
+  - Run /detect-sessions after importing large history batches
 """)

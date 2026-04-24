@@ -1,5 +1,5 @@
 """
-Clipboard tracker — polls the system clipboard and indexes new text.
+Clipboard tracker - polls the system clipboard and indexes new text.
 Uses pyperclip for cross-platform access.
 """
 import logging
@@ -22,7 +22,7 @@ class ClipboardTracker(BaseIngester):
         try:
             import pyperclip
         except ImportError:
-            log.warning("pyperclip not installed — clipboard tracking disabled. Run: pip install pyperclip")
+            log.warning("pyperclip not installed - clipboard tracking disabled. Run: pip install pyperclip")
             return
 
         log.info("Clipboard tracking active (poll every %ds)", CLIPBOARD_POLL_INTERVAL)

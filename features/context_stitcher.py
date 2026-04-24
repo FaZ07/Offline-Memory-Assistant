@@ -1,5 +1,5 @@
 """
-Cross-App Context Stitcher — finds related events across different sources
+Cross-App Context Stitcher - finds related events across different sources
 using temporal proximity and semantic similarity.
 
 Example: given a file event, find browser tabs open around the same time

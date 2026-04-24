@@ -1,6 +1,6 @@
 """
 Lightweight keyword extraction using TF-IDF-style scoring.
-No external model required — just Python stdlib + optional NLTK stopwords.
+No external model required - just Python stdlib + optional NLTK stopwords.
 """
 import re
 import math

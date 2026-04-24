@@ -1,5 +1,5 @@
 """
-Retrieval engine — combines FAISS similarity search with SQLite metadata filters
+Retrieval engine - combines FAISS similarity search with SQLite metadata filters
 and a blended ranking function (similarity + recency + frequency).
 """
 import json
@@ -127,7 +127,7 @@ def _get_faiss_id_for_event(event_id: int, store) -> int:
     return -1
 
 
-# ── Convenience query builders ─────────────────────────────────────────────────
+# -- Convenience query builders -------------------------------------------------
 
 def search_text(
     text: str,

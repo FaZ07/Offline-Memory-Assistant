@@ -5,7 +5,7 @@ All paths, model settings, and feature flags live here.
 import os
 from pathlib import Path
 
-# ── Base paths ──────────────────────────────────────────────────────────────
+# -- Base paths --------------------------------------------------------------
 BASE_DIR = Path(__file__).parent
 DATA_DIR = BASE_DIR / "data"
 DB_PATH = DATA_DIR / "db" / "memory.db"
@@ -19,16 +19,16 @@ EXPORTS_DIR = DATA_DIR / "exports"
 for d in [DATA_DIR, DATA_DIR / "db", FAISS_DIR, SCREENSHOTS_DIR, EXPORTS_DIR]:
     d.mkdir(parents=True, exist_ok=True)
 
-# ── Embedding model ─────────────────────────────────────────────────────────
+# -- Embedding model ---------------------------------------------------------
 EMBEDDING_MODEL = "all-MiniLM-L6-v2"   # fast, 384-dim, ~80 MB
 EMBEDDING_DIM = 384
 EMBEDDING_BATCH_SIZE = 64
 
-# ── Chunking ─────────────────────────────────────────────────────────────────
+# -- Chunking -----------------------------------------------------------------
 CHUNK_SIZE = 512        # characters
 CHUNK_OVERLAP = 64
 
-# ── Ingestion ────────────────────────────────────────────────────────────────
+# -- Ingestion ----------------------------------------------------------------
 CLIPBOARD_POLL_INTERVAL = 2      # seconds
 SCREENSHOT_POLL_INTERVAL = 5
 FILE_WATCHER_DEBOUNCE = 1.0
@@ -55,7 +55,7 @@ WATCH_DIRS: list[str] = [
     str(Path.home() / "Downloads"),
 ]
 
-# ── Browser ──────────────────────────────────────────────────────────────────
+# -- Browser ------------------------------------------------------------------
 CHROME_HISTORY_PATH = (
     Path.home()
     / "AppData" / "Local" / "Google" / "Chrome" / "User Data" / "Default" / "History"
@@ -66,16 +66,16 @@ EDGE_HISTORY_PATH = (
 )
 BROWSER_HISTORY_LOOKBACK_DAYS = 30
 
-# ── Session detection ────────────────────────────────────────────────────────
-SESSION_GAP_MINUTES = 30          # inactivity gap → new session
+# -- Session detection --------------------------------------------------------
+SESSION_GAP_MINUTES = 30          # inactivity gap - new session
 SESSION_MIN_EVENTS = 3
 
-# ── Retrieval ────────────────────────────────────────────────────────────────
+# -- Retrieval ----------------------------------------------------------------
 DEFAULT_TOP_K = 10
 SIMILARITY_THRESHOLD = 0.35
 RECENCY_WEIGHT = 0.2              # blended ranking: similarity + recency
 
-# ── Auto-tagging rules (keyword → tag) ───────────────────────────────────────
+# -- Auto-tagging rules (keyword - tag) ---------------------------------------
 KEYWORD_TAG_RULES: dict[str, list[str]] = {
     "finance":   ["invoice", "budget", "payment", "bank", "expense", "salary", "tax"],
     "college":   ["assignment", "lecture", "exam", "university", "course", "grade", "thesis"],
@@ -86,14 +86,14 @@ KEYWORD_TAG_RULES: dict[str, list[str]] = {
     "shopping":  ["amazon", "cart", "order", "purchase", "price", "checkout"],
 }
 
-# ── Insights ─────────────────────────────────────────────────────────────────
+# -- Insights -----------------------------------------------------------------
 INSIGHTS_TOP_TAGS = 5
 INSIGHTS_TOP_SOURCES = 5
 
-# ── Optional LLM (llama.cpp) ─────────────────────────────────────────────────
+# -- Optional LLM (llama.cpp) -------------------------------------------------
 LLM_ENABLED = False
 LLM_MODEL_PATH = ""      # e.g. "/models/mistral-7b-instruct.Q4_K_M.gguf"
 LLM_MAX_TOKENS = 512
 
-# ── Logging ──────────────────────────────────────────────────────────────────
+# -- Logging ------------------------------------------------------------------
 LOG_LEVEL = os.getenv("MEMORY_LOG_LEVEL", "INFO")

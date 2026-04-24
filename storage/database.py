@@ -1,5 +1,5 @@
 """
-SQLite storage layer — schema creation, CRUD, and query helpers.
+SQLite storage layer - schema creation, CRUD, and query helpers.
 Single connection pool via thread-local storage for concurrency safety.
 """
 import sqlite3
@@ -70,7 +70,7 @@ def init_db() -> None:
     log.info("Database initialised at %s", DB_PATH)
 
 
-# ── Event CRUD ────────────────────────────────────────────────────────────────
+# -- Event CRUD ----------------------------------------------------------------
 
 def insert_event(
     *,
@@ -203,7 +203,7 @@ def count_events(source: Optional[str] = None) -> int:
     return row[0]
 
 
-# ── Session CRUD ──────────────────────────────────────────────────────────────
+# -- Session CRUD --------------------------------------------------------------
 
 def insert_session(
     *,
@@ -266,7 +266,7 @@ def get_session_events(session_id: int) -> list[dict]:
     return [dict(r) for r in rows]
 
 
-# ── No-track zones ─────────────────────────────────────────────────────────────
+# -- No-track zones -------------------------------------------------------------
 
 def add_no_track_zone(pattern: str, kind: str = "path") -> None:
     try:
@@ -284,7 +284,7 @@ def get_no_track_zones() -> list[dict]:
     return [dict(r) for r in rows]
 
 
-# ── Aggregate helpers ─────────────────────────────────────────────────────────
+# -- Aggregate helpers ---------------------------------------------------------
 
 def source_counts(since: Optional[float] = None) -> dict[str, int]:
     clause = "WHERE timestamp >= ?" if since else ""

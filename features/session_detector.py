@@ -1,5 +1,5 @@
 """
-Session Detector — groups temporally-close events into work sessions.
+Session Detector - groups temporally-close events into work sessions.
 
 Algorithm:
   1. Sort all un-sessioned events by timestamp

@@ -1,5 +1,5 @@
 """
-Daily / Weekly Insights — generates reports on productivity patterns,
+Daily / Weekly Insights - generates reports on productivity patterns,
 topic distribution, and activity summaries.
 """
 import json
@@ -39,14 +39,14 @@ def daily_report(date_str: Optional[str] = None) -> InsightReport:
     dt = datetime.strptime(date_str, "%Y-%m-%d")
     since = dt.timestamp()
     until = (dt + timedelta(days=1)).timestamp()
-    return _build_report(f"Daily Report — {date_str}", since, until)
+    return _build_report(f"Daily Report - {date_str}", since, until)
 
 
 def weekly_report(weeks_ago: int = 0) -> InsightReport:
     now = datetime.now()
     end = now - timedelta(weeks=weeks_ago)
     start = end - timedelta(weeks=1)
-    label = f"Weekly Report — {start.strftime('%b %d')} to {end.strftime('%b %d, %Y')}"
+    label = f"Weekly Report - {start.strftime('%b %d')} to {end.strftime('%b %d, %Y')}"
     return _build_report(label, start.timestamp(), end.timestamp())
 
 
@@ -141,7 +141,7 @@ def format_report(report: InsightReport) -> str:
     if report.highlights:
         lines += ["", "  Highlights:"]
         for h in report.highlights:
-            lines.append(f"    • {h}")
+            lines.append(f"    - {h}")
 
     lines.append(f"{'='*60}\n")
     return "\n".join(lines)

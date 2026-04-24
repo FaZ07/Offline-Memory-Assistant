@@ -1,5 +1,5 @@
 """
-Duplicate Thinking Detector — identifies repeated searches and redundant work.
+Duplicate Thinking Detector - identifies repeated searches and redundant work.
 
 Detects:
   1. Near-duplicate search queries (semantic similarity)

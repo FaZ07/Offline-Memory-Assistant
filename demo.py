@@ -1,12 +1,18 @@
 """
-Demo script — showcases ingestion, semantic search, and timeline replay
+Demo script - showcases ingestion, semantic search, and timeline replay
 without requiring live ingestion services.
 """
+import sys
+import io
 import time
 import random
-import sys
 import logging
 from datetime import datetime, timedelta
+
+# Force UTF-8 output on Windows to avoid cp1252 encoding errors
+if sys.platform == "win32":
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", errors="replace")
+    sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="replace")
 
 log = logging.getLogger("demo")
 
@@ -16,7 +22,7 @@ DEMO_EVENTS = [
     ("browser",    "Machine Learning model evaluation metrics precision recall F1 score ROC AUC curve sklearn", "ML Evaluation Metrics - Towards Data Science", 47),
     ("clipboard",  "from sklearn.metrics import classification_report\nprint(classification_report(y_test, y_pred))", "Clipboard", 47),
     ("file",       "Project Status Update\n\nCompleted:\n- Data preprocessing pipeline\n- Model training script\n- Initial evaluation with 87% accuracy\n\nNext Steps:\n- Hyperparameter tuning\n- Cross-validation\n- Deployment planning", "project_status.md", 46),
-    ("browser",    "GitHub pull request machine learning project feature branch merge review comments", "GitHub - ml-project PR #42 · FaZ07", 45),
+    ("browser",    "GitHub pull request machine learning project feature branch merge review comments", "GitHub - ml-project PR #42 - FaZ07", 45),
     ("file",       "BUDGET REPORT Q1 2024\n\nIncome: $4500\nExpenses: $2100\n  - Rent: $1200\n  - Utilities: $300\n  - Subscriptions: $120\n  - Misc: $480\nNet Savings: $2400", "budget_q1.xlsx", 24),
     ("browser",    "Python pandas dataframe groupby aggregate sum mean financial analysis tutorial", "Pandas Financial Analysis - Real Python", 23),
     ("clipboard",  "df.groupby('category')['amount'].agg(['sum', 'mean', 'count'])", "Clipboard", 23),
@@ -32,13 +38,13 @@ DEMO_EVENTS = [
 
 def run() -> None:
     print("\n" + "="*60)
-    print("  Offline Digital Memory Assistant — DEMO")
+    print("  Offline Digital Memory Assistant - DEMO")
     print("="*60 + "\n")
 
     _step("1. Initialising storage")
     from storage.database import init_db
     init_db()
-    print("   ✓ SQLite database ready")
+    print("   [OK] SQLite database ready")
 
     _step("2. Injecting demo events")
     _inject_demo_events()
@@ -46,23 +52,23 @@ def run() -> None:
     _step("3. Running session detection")
     from features.session_detector import detect_and_store_sessions
     n = detect_and_store_sessions()
-    print(f"   ✓ {n} sessions detected")
+    print(f"   [OK] {n} sessions detected")
 
     _step("4. Auto-tagging events")
     from features.auto_tagger import tag_all_untagged
     n = tag_all_untagged()
-    print(f"   ✓ {n} events tagged")
+    print(f"   [OK] {n} events tagged")
 
-    _step("5. Semantic search — 'machine learning model training'")
+    _step("5. Semantic search - 'machine learning model training'")
     _demo_search("machine learning model training")
 
-    _step("6. Semantic search — 'budget finances expenses'")
+    _step("6. Semantic search - 'budget finances expenses'")
     _demo_search("budget finances expenses")
 
-    _step("7. Time-filtered search — 'python code' (last 24h)")
+    _step("7. Time-filtered search - 'python code' (last 24h)")
     _demo_search_recent("python code", hours=24)
 
-    _step("8. Timeline replay — last 2 days")
+    _step("8. Timeline replay - last 2 days")
     _demo_timeline(2)
 
     _step("9. Session list")
@@ -78,7 +84,7 @@ def run() -> None:
     _demo_suggestions()
 
     print("\n" + "="*60)
-    print("  Demo complete! Run `python main.py` to start the full system.")
+    print("  Demo complete! Run 'python main.py' to start the full system.")
     print("="*60 + "\n")
 
 
@@ -112,7 +118,7 @@ def _inject_demo_events() -> None:
         injected += 1
 
     store.save()
-    print(f"   ✓ Injected {injected} demo events")
+    print(f"   [OK] Injected {injected} demo events")
 
 
 def _demo_search(query: str) -> None:
@@ -144,7 +150,7 @@ def _demo_search_recent(query: str, hours: float) -> None:
 def _demo_timeline(days: int) -> None:
     from features.timeline import replay_last_n_days
     timeline = replay_last_n_days(days)
-    print(f"   Activity — last {days} days:")
+    print(f"   Activity - last {days} days:")
     for day in timeline:
         print(f"   {day.date}: {day.event_count} events  "
               f"({', '.join(f'{s}:{c}' for s, c in day.source_summary.items())})")
@@ -182,16 +188,16 @@ def _demo_suggestions() -> None:
     suggestions = suggest_next(top_k=3)
     print("   Predicted next activities:")
     for s in suggestions:
-        print(f"   • {s['title']}  ({s['confidence']*100:.0f}% confidence)")
+        print(f"   * {s['title']}  ({s['confidence']*100:.0f}% confidence)")
     if not suggestions:
         print("   Not enough data yet for predictions.")
     print()
 
 
 def _step(title: str) -> None:
-    print(f"\n{'─'*60}")
+    print(f"\n{'-'*60}")
     print(f"  {title}")
-    print(f"{'─'*60}")
+    print(f"{'-'*60}")
 
 
 if __name__ == "__main__":

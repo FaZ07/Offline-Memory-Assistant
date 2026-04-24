@@ -1,5 +1,5 @@
 """
-Auto-tagger — assigns semantic tags to events using keyword rules
+Auto-tagger - assigns semantic tags to events using keyword rules
 and optional clustering.
 
 Tags are stored as JSON arrays in the events.tags column.

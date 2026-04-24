@@ -1,5 +1,5 @@
 """
-Offline Digital Memory Assistant — main entry point.
+Offline Digital Memory Assistant - main entry point.
 
 Usage:
   python main.py              # Start full system (ingesters + CLI)

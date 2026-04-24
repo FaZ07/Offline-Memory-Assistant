@@ -76,7 +76,7 @@ def _ocr(path: Path) -> Optional[str]:
         text = pytesseract.image_to_string(img, lang="eng")
         return text.strip() or None
     except ImportError:
-        log.debug("pytesseract/Pillow not installed — OCR skipped for %s", path)
+        log.debug("pytesseract/Pillow not installed - OCR skipped for %s", path)
         return None
     except Exception as e:
         log.debug("OCR failed for %s: %s", path, e)

@@ -1,8 +1,8 @@
 """
-FAISS vector store — manages the embedding index with a parallel ID→event map.
+FAISS vector store - manages the embedding index with a parallel ID-event map.
 
 The FAISS index stores dense vectors and assigns sequential integer IDs.
-We keep a JSON sidecar that maps faiss_id → sqlite event_id so we can
+We keep a JSON sidecar that maps faiss_id - sqlite event_id so we can
 retrieve full metadata after nearest-neighbour search.
 """
 import json
@@ -26,12 +26,12 @@ _lock = threading.Lock()
 class VectorStore:
     def __init__(self) -> None:
         self._index = None          # faiss.IndexFlatIP
-        self._id_map: dict[int, int] = {}   # faiss_id → event_id
+        self._id_map: dict[int, int] = {}   # faiss_id - event_id
         self._next_id: int = 0
         self._dirty = False
         self._load()
 
-    # ── Lifecycle ─────────────────────────────────────────────────────────────
+    # -- Lifecycle -------------------------------------------------------------
 
     def _load(self) -> None:
         try:
@@ -65,7 +65,7 @@ class VectorStore:
             self._dirty = False
         log.debug("FAISS index saved (%d vectors)", self._index.ntotal)
 
-    # ── Write ─────────────────────────────────────────────────────────────────
+    # -- Write -----------------------------------------------------------------
 
     def add(self, embedding: np.ndarray, event_id: int) -> int:
         """Add a single vector, return assigned faiss_id."""
@@ -94,7 +94,7 @@ class VectorStore:
             self._dirty = True
         return faiss_ids
 
-    # ── Read ──────────────────────────────────────────────────────────────────
+    # -- Read ------------------------------------------------------------------
 
     def search(
         self,
@@ -129,7 +129,7 @@ class VectorStore:
         return None
 
 
-# ── Singleton ─────────────────────────────────────────────────────────────────
+# -- Singleton -----------------------------------------------------------------
 
 _store: Optional[VectorStore] = None
 
@@ -141,7 +141,7 @@ def get_store() -> VectorStore:
     return _store
 
 
-# ── Helpers ───────────────────────────────────────────────────────────────────
+# -- Helpers -------------------------------------------------------------------
 
 def _normalize(vec: np.ndarray) -> np.ndarray:
     norm = np.linalg.norm(vec)
