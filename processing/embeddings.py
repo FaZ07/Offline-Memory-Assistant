@@ -21,10 +21,19 @@ def _get_model():
         with _lock:
             if _model is None:
                 try:
+                    import os
+                    os.environ.setdefault("TRANSFORMERS_OFFLINE", "1")
+                    os.environ.setdefault("HF_DATASETS_OFFLINE", "1")
                     from sentence_transformers import SentenceTransformer
                     log.info("Loading embedding model: %s", EMBEDDING_MODEL)
-                    _model = SentenceTransformer(EMBEDDING_MODEL)
+                    _model = SentenceTransformer(EMBEDDING_MODEL, local_files_only=True)
                     log.info("Embedding model loaded (dim=%d)", EMBEDDING_DIM)
+                except (ImportError, OSError):
+                    # Model not cached yet — allow one-time download
+                    os.environ.pop("TRANSFORMERS_OFFLINE", None)
+                    from sentence_transformers import SentenceTransformer
+                    log.info("Downloading embedding model: %s (one-time)", EMBEDDING_MODEL)
+                    _model = SentenceTransformer(EMBEDDING_MODEL)
                 except ImportError:
                     raise ImportError(
                         "sentence-transformers is required: "
